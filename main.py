@@ -37,7 +37,7 @@ def output_dir() -> Path:
 def main() -> None:
     # Gate check: one line, 1-280 characters, not only whitespace.
     assert 1 <= len(ENTRY) <= 280, len(ENTRY)
-    assert "\n" not in ENTRY and ENTRY.strip()
+    assert "\n" not in ENTRY and ENTRY == ENTRY.strip() and ENTRY
     target_dir = output_dir()
     target_dir.mkdir(parents=True, exist_ok=True)
     entry_path = target_dir / "entry.txt"
